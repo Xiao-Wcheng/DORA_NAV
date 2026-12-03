@@ -55,6 +55,11 @@ if(BUILD_TESTING)
     target_link_libraries(g1_odometry_adapter_test PRIVATE g1_odometry_adapter)
     add_test(NAME g1_odometry_adapter_test COMMAND g1_odometry_adapter_test)
     if(BUILD_G1_DORA_NODE)
+        add_executable(g1_control_replay_fixture
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../../tests/g1_odometry/fixtures/control_replay_fixture.cpp)
+        target_include_directories(g1_control_replay_fixture PRIVATE ${DORA_INCLUDE_DIR})
+        target_link_libraries(g1_control_replay_fixture PRIVATE g1_odometry_adapter
+            ${DORA_NODE_API_LIB} OpenSSL::Crypto Threads::Threads ${CMAKE_DL_LIBS})
         add_executable(g1_odometry_config_test tests/config_test.cpp)
         target_link_libraries(g1_odometry_config_test PRIVATE g1_odometry_config)
         add_test(NAME g1_odometry_config_test COMMAND g1_odometry_config_test)
